@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thought Echo - Magical Resonance</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0f172a',
+                        serenity: {
+                            purple: '#a78bfa',
+                            glow: '#c084fc',
+                            gold: '#fbbf24',
+                            pink: '#f472b6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'nebula-slow': 'nebula 40s ease-in-out infinite alternate',
+                        'nebula-pulse': 'nebula-pulse 15s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'aurora': 'aurora 20s ease-in-out infinite alternate',
+                        'pulse-glow': 'pulse-glow 5s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'star-drift': 'star-drift 120s linear infinite alternate',
+                        'shooting-star': 'shooting-star 8s linear infinite',
+                    },
+                    keyframes: {
+                        nebula: {
+                            '0%': { transform: 'scale(1) translate(0, 0)' },
+                            '50%': { transform: 'scale(1.2) translate(2%, 2%)' },
+                            '100%': { transform: 'scale(1) translate(-1%, -1%)' },
+                        },
+                        'nebula-pulse': {
+                            '0%, 100%': { opacity: 0.2, filter: 'blur(100px)' },
+                            '50%': { opacity: 0.4, filter: 'blur(130px)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        aurora: {
+                            '0%': { transform: 'translateX(-20%) skewX(-5deg)', opacity: 0.1 },
+                            '100%': { transform: 'translateX(20%) skewX(5deg)', opacity: 0.4 },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 0.3, filter: 'blur(100px)' },
+                            '50%': { opacity: 0.6, filter: 'blur(130px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        },
+                        'star-drift': {
+                            '0%': { transform: 'rotate(0deg) scale(1) translate(0, 0)' },
+                            '100%': { transform: 'rotate(5deg) scale(1.05) translate(1%, 1%)' },
+                        },
+                        'shooting-star': {
+                            '0%': { transform: 'translateX(0) translateY(0) rotate(-45deg) scale(0)', opacity: 0 },
+                            '1%': { transform: 'translateX(0) translateY(0) rotate(-45deg) scale(1)', opacity: 1 },
+                            '5%': { transform: 'translateX(300px) translateY(300px) rotate(-45deg) scale(0)', opacity: 0 },
+                            '100%': { transform: 'translateX(300px) translateY(300px) rotate(-45deg) scale(0)', opacity: 0 },
+                        },
+                        'twinkle': {
+                            '0%, 100%': { opacity: 0.2, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.2)' },
+                        }
+                    },
+                    boxShadow: {
+                        'magical': '0 0 25px rgba(167, 139, 250, 0.4), inset 0 0 15px rgba(167, 139, 250, 0.2)',
+                        'gold-glow': '0 0 30px rgba(251, 191, 36, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-purple {
+            background: rgba(167, 139, 250, 0.03);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(192, 132, 252, 0.7);
+        }
+        .gold-shimmer {
+            background: linear-gradient(90deg, #fbbf24 0%, #fff 50%, #fbbf24 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        .ripple {
+            position: absolute;
+            background: rgba(167, 139, 250, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 0.8s ease-out;
+            pointer-events: none;
+        }
+        @keyframes ripple-effect {
+            to { transform: scale(4); opacity: 0; }
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .star-particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: twinkle var(--twinkle-duration) ease-in-out infinite;
+            animation-delay: var(--twinkle-delay);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.3); border-radius: 10px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "seedrandom": "https://esm.sh/seedrandom@^3.0.5",
+    "lucide-react": "https://esm.sh/lucide-react@^0.454.0",
+    "gsap": "https://esm.sh/gsap@^3.12.2"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>

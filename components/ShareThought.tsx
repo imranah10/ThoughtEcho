@@ -1,0 +1,141 @@
+
+import React, { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Echo } from '../types';
+import { generateEchoAI } from '../services/geminiService';
+import { Sparkles, Wand2 } from 'lucide-react';
+
+interface ShareThoughtProps {
+  onEchoCreated: (echo: Echo) => void;
+}
+
+const ShareThought: React.FC<ShareThoughtProps> = ({ onEchoCreated }) => {
+  const [thought, setThought] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const createRipple = (e: React.MouseEvent | React.FormEvent) => {
+    const el = formRef.current;
+    if (!el) return;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.width = ripple.style.height = `${size}px`;
+    ripple.style.left = `0px`;
+    ripple.style.top = `0px`;
+    el.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 800);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!thought.trim() || isGenerating) return;
+
+    createRipple(e);
+    setIsGenerating(true);
+    setError(null);
+
+    const startTime = Date.now();
+    try {
+      const result = await generateEchoAI(thought);
+      const endTime = Date.now();
+
+      if (result) {
+        const newEcho: Echo = {
+          id: Math.random().toString(36).substr(2, 6),
+          thought: thought,
+          title: result.title,
+          echo: result.echo,
+          resonance: result.resonance,
+          timestamp: Date.now(),
+          aiMeta: {
+            confidence: 0.94 + (Math.random() * 0.05),
+            processingTime: endTime - startTime
+          }
+        };
+        onEchoCreated(newEcho);
+        setThought('');
+      } else {
+        setError("The cosmic channels are clouded. Try again.");
+      }
+    } catch (err) {
+      setError("Lost resonance. Check your connection to the stars.");
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  return (
+    <div id="echo-form" className="w-full max-w-3xl mx-auto px-6 py-8">
+      <motion.form 
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="glass-purple rounded-[3.5rem] p-10 md:p-14 relative overflow-hidden group shadow-magical"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+      >
+        <div className="absolute top-0 right-0 w-80 h-80 bg-serenity-purple/10 blur-[120px] rounded-full" />
+        
+        <div className="relative z-10 mb-8">
+          <label className="text-[10px] font-bold text-serenity-gold uppercase tracking-[0.5em] mb-8 block gold-shimmer">
+            Speak to the Cosmos
+          </label>
+          <textarea
+            value={thought}
+            onChange={(e) => setThought(e.target.value)}
+            placeholder="Whisper your thought here..."
+            className="w-full bg-white/5 border border-white/10 rounded-[2.5rem] p-8 text-xl text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-serenity-purple/30 min-h-[200px] transition-all resize-none font-serif leading-relaxed"
+            maxLength={500}
+          />
+        </div>
+
+        <div className="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-8">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <Sparkles className={`w-4 h-4 ${isGenerating ? 'animate-pulse text-serenity-gold' : 'text-serenity-purple'}`} />
+              <span className="text-[10px] font-mono text-white/50 tracking-widest uppercase">
+                {isGenerating ? 'Transforming Matter...' : 'Astral Alignment: Ready'}
+              </span>
+            </div>
+          </div>
+          
+          <motion.button
+            whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(167, 139, 250, 0.4)" }}
+            whileTap={{ scale: 0.95 }}
+            type="submit"
+            disabled={!thought.trim() || isGenerating}
+            className={`group w-full sm:w-auto px-12 py-5 rounded-2xl font-bold transition-all flex items-center justify-center gap-3 text-xs uppercase tracking-[0.3em] ${
+              !thought.trim() || isGenerating 
+                ? 'bg-white/5 text-white/20 cursor-not-allowed' 
+                : 'bg-white text-midnight cursor-pointer shadow-gold-glow'
+            }`}
+          >
+            {isGenerating ? (
+              <span className="animate-pulse">Casting Echo...</span>
+            ) : (
+              <>
+                <Wand2 className="w-4 h-4 group-hover:rotate-12 transition-transform" />
+                Resonate
+              </>
+            )}
+          </motion.button>
+        </div>
+
+        {error && (
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mt-6 text-[10px] text-rose-400 text-center font-bold uppercase tracking-[0.2em]"
+          >
+            {error}
+          </motion.p>
+        )}
+      </motion.form>
+    </div>
+  );
+};
+
+export default ShareThought;
