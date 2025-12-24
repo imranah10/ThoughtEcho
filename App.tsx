@@ -7,7 +7,7 @@ import AboutSection from './components/AboutSection';
 import CosmicBackground from './components/CosmicBackground';
 import MagicEffects from './components/MagicEffects';
 import Logo from './components/Logo';
-import AdComponent from './components/AdComponent';
+import DemoAdBox from './components/DemoAdBox';
 import { Echo } from './types';
 import { Eye, EyeOff, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -126,8 +126,13 @@ const App: React.FC = () => {
           </motion.div>
         </section>
 
-        {/* Ad Position 1: Below Hero (Display Ad) */}
-        <AdComponent type="display" slot="1234567890" className="py-16" />
+        {/* Position 1: Below Hero */}
+        <DemoAdBox 
+          type="display" 
+          title="Display Ad Placement (Large Rectangle)" 
+          description="High visibility placement optimized for standard responsive display ads or 728x90 leaderboards."
+          className="pb-16"
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 60 }}
@@ -138,8 +143,13 @@ const App: React.FC = () => {
           <AboutSection />
         </motion.div>
 
-        {/* Ad Position 2: Between About and Form (Display/In-article) */}
-        <AdComponent type="in-article" slot="2222222222" className="py-16" />
+        {/* Position 2: Post-About */}
+        <DemoAdBox 
+          type="in-article" 
+          title="In-Article Ad Placement" 
+          description="Native placement designed to blend seamlessly within long-form text content for higher CTR."
+          className="py-16"
+        />
 
         <motion.section 
           className="py-24 relative"
@@ -210,8 +220,13 @@ const App: React.FC = () => {
           </AnimatePresence>
         </section>
 
-        {/* Ad Position 3: Bottom of Gallery (Multiplex Ad) */}
-        <AdComponent type="multiplex" slot="3333333333" className="pb-32" />
+        {/* Position 4: Above Footer */}
+        <DemoAdBox 
+          type="multiplex" 
+          title="Multiplex Ad Placement" 
+          description="Content recommendation unit that shows multiple ads in a grid, perfect for keeping users on the site."
+          className="pb-32"
+        />
       </main>
 
       <footer className="border-t border-white/5 py-32 px-8 bg-midnight/90 text-slate-500 relative z-20 backdrop-blur-2xl">

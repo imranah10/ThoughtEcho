@@ -3,15 +3,13 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Echo } from '../types';
 import EchoCard from './EchoCard';
-import AdComponent from './AdComponent';
+import DemoAdBox from './DemoAdBox';
 
 interface EchoGalleryProps {
   echoes: Echo[];
 }
 
 const EchoGallery: React.FC<EchoGalleryProps> = ({ echoes }) => {
-  // Track exactly one expanded card ID to allow the "Accordion" behavior.
-  // When one card opens, any previously opened card will close.
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const handleToggle = (id: string) => {
@@ -39,7 +37,6 @@ const EchoGallery: React.FC<EchoGalleryProps> = ({ echoes }) => {
   }
 
   return (
-    // items-start is CRITICAL: it prevents cards from stretching vertically to fill the grid row.
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 items-start">
       <AnimatePresence mode="popLayout">
         {echoes.map((echo, index) => {
@@ -61,16 +58,21 @@ const EchoGallery: React.FC<EchoGalleryProps> = ({ echoes }) => {
             </motion.div>
           );
 
-          // After every 3 echoes, insert an In-feed Ad
+          // After every 3 echoes, insert a Demo In-feed Ad placement
           if ((index + 1) % 3 === 0) {
             items.push(
               <motion.div
-                key={`ad-feed-${index}`}
+                key={`ad-feed-demo-${index}`}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="col-span-1"
               >
-                <AdComponent type="in-feed" slot="1111111111" className="h-full" />
+                <DemoAdBox 
+                  type="in-feed" 
+                  title="In-Feed Ad Placement" 
+                  description="A native grid placement that matches the visual language of Memory Orbs."
+                  className="px-0" // Remove container padding as it's inside the grid
+                />
               </motion.div>
             );
           }
