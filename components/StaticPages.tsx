@@ -14,10 +14,10 @@ export const BeyondPage: React.FC<PageProps> = ({ onBack }) => (
     exit={{ opacity: 0, y: -20 }}
     className="max-w-4xl mx-auto px-8 py-32"
   >
-    <button onClick={onBack} className="flex items-center gap-2 text-serenity-purple text-[10px] font-bold uppercase tracking-[0.4em] mb-12 hover:text-white transition-colors">
+    <button onClick={onBack} className="flex items-center  gap-2 text-serenity-purple text-[10px] font-bold uppercase tracking-[0.4em] mb-12 hover:text-white transition-colors">
       <ArrowLeft size={14} /> Back to Horizon
     </button>
-    <div className="glass-purple p-12 md:p-20 rounded-[4rem] border border-serenity-purple/20 relative overflow-hidden">
+    <div className="glass-purple p-12 md:p-20 rounded-[4rem]  border border-serenity-purple/20 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-64 h-64 bg-serenity-purple/10 blur-[100px]" />
       <Sparkles className="text-serenity-gold mb-8 animate-pulse" size={32} />
       <h1 className="text-6xl md:text-8xl font-serif font-bold text-white mb-8 leading-tight">Beyond the <span className="italic font-light text-serenity-purple">Unknown</span></h1>
