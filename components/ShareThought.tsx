@@ -68,46 +68,46 @@ const ShareThought: React.FC<ShareThoughtProps> = ({ onEchoCreated }) => {
   };
 
   return (
-    <div id="echo-form" className="w-full max-w-3xl mx-auto px-6 py-8">
+    <div id="echo-form" className="w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
       <motion.form 
         ref={formRef}
         onSubmit={handleSubmit}
-        className="glass-purple rounded-[3.5rem] p-10 md:p-14 relative overflow-hidden group shadow-magical"
+        className="glass-purple rounded-3xl sm:rounded-[3.5rem] p-8 sm:p-14 relative overflow-hidden group shadow-magical"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
       >
-        <div className="absolute top-0 right-0 w-80 h-80 bg-serenity-purple/10 blur-[120px] rounded-full" />
+        <div className="absolute top-0 right-0 w-60 sm:w-80 h-60 sm:h-80 bg-serenity-purple/10 blur-[100px] sm:blur-[120px] rounded-full" />
         
-        <div className="relative z-10 mb-8">
-          <label className="text-[10px] font-bold text-serenity-gold uppercase tracking-[0.5em] mb-8 block gold-shimmer">
+        <div className="relative z-10 mb-6 sm:mb-8">
+          <label className="text-[9px] sm:text-[10px] font-bold text-serenity-gold uppercase tracking-[0.4em] sm:tracking-[0.5em] mb-6 sm:mb-8 block gold-shimmer">
             Speak to the Cosmos
           </label>
           <textarea
             value={thought}
             onChange={(e) => setThought(e.target.value)}
             placeholder="Whisper your thought here..."
-            className="w-full bg-white/5 border border-white/10 rounded-[2.5rem] p-8 text-xl text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-serenity-purple/30 min-h-[200px] transition-all resize-none font-serif leading-relaxed"
+            className="w-full bg-white/5 border border-white/10 rounded-2xl sm:rounded-[2.5rem] p-6 sm:p-8 text-lg sm:text-xl text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-serenity-purple/30 min-h-[160px] sm:min-h-[200px] transition-all resize-none font-serif leading-relaxed"
             maxLength={500}
           />
         </div>
 
-        <div className="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-8">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-3">
+        <div className="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-6 sm:gap-8">
+          <div className="flex flex-col gap-2 w-full sm:w-auto text-center sm:text-left">
+            <div className="flex items-center justify-center sm:justify-start gap-3">
               <Sparkles className={`w-4 h-4 ${isGenerating ? 'animate-pulse text-serenity-gold' : 'text-serenity-purple'}`} />
-              <span className="text-[10px] font-mono text-white/50 tracking-widest uppercase">
+              <span className="text-[9px] sm:text-[10px] font-mono text-white/50 tracking-widest uppercase">
                 {isGenerating ? 'Transforming Matter...' : 'Astral Alignment: Ready'}
               </span>
             </div>
           </div>
           
           <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(167, 139, 250, 0.4)" }}
+            whileHover={{ scale: 1.02, boxShadow: "0 0 40px rgba(167, 139, 250, 0.4)" }}
             whileTap={{ scale: 0.95 }}
             type="submit"
             disabled={!thought.trim() || isGenerating}
-            className={`group w-full sm:w-auto px-12 py-5 rounded-2xl font-bold transition-all flex items-center justify-center gap-3 text-xs uppercase tracking-[0.3em] ${
+            className={`group w-full sm:w-auto px-10 sm:px-12 py-4 sm:py-5 rounded-xl sm:rounded-2xl font-bold transition-all flex items-center justify-center gap-3 text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] ${
               !thought.trim() || isGenerating 
                 ? 'bg-white/5 text-white/20 cursor-not-allowed' 
                 : 'bg-white text-midnight cursor-pointer shadow-gold-glow'
@@ -128,7 +128,7 @@ const ShareThought: React.FC<ShareThoughtProps> = ({ onEchoCreated }) => {
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="mt-6 text-[10px] text-rose-400 text-center font-bold uppercase tracking-[0.2em]"
+            className="mt-6 text-[9px] sm:text-[10px] text-rose-400 text-center font-bold uppercase tracking-[0.1em] sm:tracking-[0.2em]"
           >
             {error}
           </motion.p>
