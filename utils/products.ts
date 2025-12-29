@@ -11,82 +11,82 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     id: "p1",
-    title: "The Power of Now",
-    desc: "A timeless guide to finding peace and living in the present moment.",
-    keywords: ["lonely", "peace", "mindfulness", "now", "present", "anxiety", "worry"],
-    link: "https://amazon.in/placeholder1",
+    title: "The Power of Now – Eckhart Tolle",
+    desc: "A guide to living in the present moment",
+    keywords: ["lonely", "peace", "mindfulness", "present", "now"],
+    link: "https://amzn.to/4pgNgUe",
     emoji: "⏳"
   },
   {
     id: "p2",
-    title: "Atomic Habits",
-    desc: "Transform your life by making tiny changes that lead to remarkable results.",
-    keywords: ["motivation", "goals", "change", "habit", "routine", "growth", "better"],
-    link: "https://amazon.in/placeholder2",
+    title: "Atomic Habits – James Clear",
+    desc: "Build better habits and transform your life",
+    keywords: ["motivation", "goals", "change", "habit", "routine"],
+    link: "https://amzn.to/3YbTl9D",
     emoji: "⚛️"
   },
   {
     id: "p3",
-    title: "Cosmos",
-    desc: "Explore the vast wonders of the universe and our place within the stars.",
-    keywords: ["stars", "cosmic", "wonder", "universe", "space", "astronomy", "sky"],
-    link: "https://amazon.in/placeholder3",
+    title: "Cosmos – Carl Sagan",
+    desc: "Explore the wonders of the universe",
+    keywords: ["stars", "cosmic", "wonder", "universe", "space"],
+    link: "https://amzn.to/49cApfL",
     emoji: "🌌"
   },
   {
     id: "p4",
-    title: "Big Magic",
-    desc: "Unlock your creative potential and live a life driven by curiosity.",
-    keywords: ["creative", "inspiration", "art", "writing", "music", "fear", "magic"],
-    link: "https://amazon.in/placeholder4",
+    title: "Big Magic – Elizabeth Gilbert",
+    desc: "Unlock your creativity and live fearlessly",
+    keywords: ["creative", "inspiration", "art", "magic", "writing"],
+    link: "https://amzn.to/3L64wO8",
     emoji: "🎨"
   },
   {
     id: "p5",
-    title: "Daily Stoic Journal",
-    desc: "A structured space for daily reflection and ancient wisdom.",
-    keywords: ["journal", "daily", "thoughts", "writing", "stoic", "philosophy", "morning"],
-    link: "https://amazon.in/placeholder5",
+    title: "The Daily Stoic – Ryan Holiday",
+    desc: "Daily wisdom for reflection",
+    keywords: ["daily", "reflection", "stoic", "thoughts", "philosophy"],
+    link: "https://amzn.to/4q7ZTlR",
     emoji: "📓"
   },
   {
     id: "p6",
-    title: "Mindfulness Guide",
-    desc: "Practical techniques to reduce stress and find your inner calm.",
-    keywords: ["stress", "meditation", "calm", "anxious", "rest", "breathe", "quiet"],
-    link: "https://amazon.in/placeholder6",
-    emoji: "🧘"
-  },
-  {
-    id: "p7",
-    title: "The Alchemist",
-    desc: "A magical story about following your heart and fulfilling your destiny.",
-    keywords: ["dreams", "journey", "fate", "travel", "heart", "legend", "destiny"],
-    link: "https://amazon.in/placeholder7",
+    title: "The Alchemist – Paulo Coelho",
+    desc: "Follow your dreams and destiny",
+    keywords: ["dreams", "journey", "fate", "destiny", "heart"],
+    link: "https://amzn.to/3MUFa6o",
     emoji: "🏜️"
   },
   {
-    id: "p8",
-    title: "Sapiens",
-    desc: "A brief history of humankind and how we connected to create the world.",
-    keywords: ["humanity", "history", "connection", "people", "evolution", "society", "earth"],
-    link: "https://amazon.in/placeholder8",
-    emoji: "🌍"
-  },
-  {
-    id: "p9",
-    title: "Quiet: Power of Introverts",
-    desc: "Celebrate the hidden strengths of solitude and the power of listening.",
-    keywords: ["introvert", "solitude", "alone", "quiet", "silence", "listening", "shy"],
-    link: "https://amazon.in/placeholder9",
+    id: "p7",
+    title: "Quiet: The Power of Introverts – Susan Cain",
+    desc: "Embrace solitude and inner strength",
+    keywords: ["introvert", "solitude", "alone", "quiet", "silence"],
+    link: "https://amzn.to/4pjpKG5",
     emoji: "🤫"
   },
   {
-    id: "p10",
-    title: "Universe in a Nutshell",
-    desc: "Deep insights into the laws that govern our mysterious existence.",
-    keywords: ["universe", "science", "exploration", "physics", "time", "black hole", "existence"],
-    link: "https://amazon.in/placeholder10",
+    id: "p8",
+    title: "Mindfulness in Plain English – Bhante Gunaratana",
+    desc: "Simple guide to meditation and calm",
+    keywords: ["meditation", "calm", "mindfulness", "stress", "breathe"],
+    link: "https://amzn.to/4sc9AB7",
+    emoji: "🧘"
+  },
+  {
+    id: "p9",
+    title: "The Universe in a Nutshell – Stephen Hawking",
+    desc: "Understand the cosmos simply",
+    keywords: ["universe", "science", "cosmos", "exploration", "time"],
+    link: "https://amzn.to/49iWrxG",
     emoji: "🔭"
+  },
+  {
+    id: "p10",
+    title: "Blank Journal / Gratitude Journal",
+    desc: "Write your thoughts and gratitude daily",
+    keywords: ["journal", "gratitude", "write", "daily", "thoughts"],
+    link: "https://amzn.to/3YOq4C0",
+    emoji: "📓"
   }
 ];

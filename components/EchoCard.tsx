@@ -22,11 +22,18 @@ const EchoCard: React.FC<EchoCardProps> = ({ echo, isExpanded, onToggle }) => {
     const matches = PRODUCTS.filter(p => 
       p.keywords.some(keyword => thoughtLower.includes(keyword.toLowerCase()))
     );
-    return matches.length === 0 ? [PRODUCTS[0]].slice(0, 1) : matches.slice(0, 1);
+    
+    // If match found: Show 1-2 products. If no match: Show 1 random product.
+    if (matches.length > 0) {
+      return matches.slice(0, 2);
+    } else {
+      // Pick a truly random product if no keywords match
+      const randomIndex = Math.floor(Math.random() * PRODUCTS.length);
+      return [PRODUCTS[randomIndex]];
+    }
   }, [echo.thought]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Only apply tilt on larger screens with precise pointers
     if (!cardRef.current || window.innerWidth < 1024) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -163,34 +170,36 @@ const EchoCard: React.FC<EchoCardProps> = ({ echo, isExpanded, onToggle }) => {
                     {echo.resonance}
                   </p>
                   
-                  {recommendations.map((prod) => (
-                    <div key={prod.id} className="mt-3 pt-3 border-t border-white/5 group/aff">
-                      <span className="text-[8px] uppercase tracking-[0.2em] text-serenity-gold/40 block mb-2 font-bold">Resonating with your thought...</span>
-                      <div className="bg-white/[0.03] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-white/5 group-hover:bg-white/[0.05] transition-all">
-                        <div className="flex gap-3 sm:gap-4">
-                          <div className="w-12 h-14 sm:w-14 sm:h-18 bg-white/10 rounded-xl flex items-center justify-center text-xl sm:text-2xl shadow-inner shrink-0 group-hover:scale-105 transition-transform">
-                            {prod.emoji}
+                  <div className="space-y-4">
+                    <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-serenity-purple/80 mb-2">Inspired by your thought</h4>
+                    {recommendations.map((prod) => (
+                      <div key={prod.id} className="pt-3 border-t border-white/5 group/aff">
+                        <div className="bg-white/[0.03] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-white/5 group-hover:bg-white/[0.05] transition-all">
+                          <div className="flex gap-3 sm:gap-4">
+                            <div className="w-12 h-14 sm:w-14 sm:h-18 bg-white/10 rounded-xl flex items-center justify-center text-xl sm:text-2xl shadow-inner shrink-0 group-hover:scale-105 transition-transform">
+                              {prod.emoji}
+                            </div>
+                            <div className="flex flex-col justify-center overflow-hidden">
+                              <h5 className="text-[11px] font-bold text-white/90 leading-tight truncate">{prod.title}</h5>
+                              <p className="text-[10px] text-white/60 leading-tight font-light mt-1 line-clamp-2">{prod.desc}</p>
+                            </div>
                           </div>
-                          <div className="flex flex-col justify-center overflow-hidden">
-                            <h5 className="text-[10px] font-bold text-white/90 leading-tight truncate">{prod.title}</h5>
-                            <p className="text-[9px] text-white/60 leading-tight font-light mt-1 line-clamp-2">{prod.desc}</p>
-                          </div>
+                          <motion.a
+                            href={prod.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.02, boxShadow: '0 0 15px rgba(167, 139, 250, 0.4)' }}
+                            whileTap={{ scale: 0.98 }}
+                            className="mt-3 w-full py-2.5 rounded-lg sm:rounded-xl bg-serenity-purple/10 border border-serenity-purple/30 text-[9px] font-bold uppercase tracking-[0.2em] text-serenity-purple flex items-center justify-center gap-2 group-hover:bg-serenity-purple group-hover:text-white transition-all shadow-sm"
+                          >
+                            <BookOpen size={10} />
+                            Explore on Amazon
+                            <ExternalLink size={8} className="opacity-50" />
+                          </motion.a>
                         </div>
-                        <motion.a
-                          href={prod.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          whileHover={{ scale: 1.02, boxShadow: '0 0 15px rgba(167, 139, 250, 0.3)' }}
-                          whileTap={{ scale: 0.98 }}
-                          className="mt-3 w-full py-2 rounded-lg sm:rounded-xl bg-serenity-purple/10 border border-serenity-purple/30 text-[8px] font-bold uppercase tracking-[0.2em] text-serenity-purple flex items-center justify-center gap-2 group-hover:bg-serenity-purple group-hover:text-white transition-all shadow-sm"
-                        >
-                          <BookOpen size={10} />
-                          Explore
-                          <ExternalLink size={8} className="opacity-50" />
-                        </motion.a>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </motion.section>
               )}
             </AnimatePresence>
