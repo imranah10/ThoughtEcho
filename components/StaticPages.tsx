@@ -20,7 +20,7 @@ export const BeyondPage: React.FC<PageProps> = ({ onBack }) => (
     <div className="glass-purple p-12 md:p-20 rounded-[4rem] border border-serenity-purple/20 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-64 h-64 bg-serenity-purple/10 blur-[100px]" />
       <Sparkles className="text-serenity-gold mb-8 animate-pulse" size={32} />
-      <h1 className="text-6xl md:text-8xl font-serif font-bold text-white mb-8 leading-tight">Beyond the <span className="italic font-light text-serenity-purple">Unknown</span></h1>
+      <h1 className="text-6xl md:text-8xl  font-serif font-bold text-white mb-8 leading-tight">Beyond the <span className="italic font-light text-serenity-purple">Unknown</span></h1>
       <p className="text-2xl font-serif italic text-slate-300 mb-12 leading-relaxed">"Explore the unknown – thoughts beyond limits."</p>
       <div className="space-y-8 text-slate-400 font-light leading-relaxed">
         <p>In the vast expanse of the digital cosmos, our thoughts often feel tethered to the mundane. "Beyond" is a invitation to break those chains. Here, we look at the ideas that exist at the edge of perception—the whispers that come from the void and return as wisdom.</p>
