@@ -7,11 +7,13 @@ import AboutSection from './components/AboutSection';
 import CosmicBackground from './components/CosmicBackground';
 import MagicEffects from './components/MagicEffects';
 import Logo from './components/Logo';
-import DemoAdBox from './components/DemoAdBox';
+import AdComponent from './components/AdComponent';
+import AdWrapper from './components/AdWrapper';
 import Footer from './components/Footer';
 import { BeyondPage, RitualPage, SilencePage, GenericInfoPage } from './components/StaticPages';
 import { Echo } from './types';
 import { Eye, EyeOff, ChevronDown, ChevronUp, HelpCircle, Shield, Mail, FileText } from 'lucide-react';
+import { INITIAL_ECHOES } from './utils/dummyData';
 
 const App: React.FC = () => {
   const [echoes, setEchoes] = useState<Echo[]>([]);
@@ -27,21 +29,54 @@ const App: React.FC = () => {
 
   const nebulaY = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
+  // Unified load logic for Seeker status
   useEffect(() => {
+    const hasReal = localStorage.getItem('hasRealEcho') === 'true';
     const saved = localStorage.getItem('echoHistory');
-    if (saved) {
-      try {
-        setEchoes(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to load echoHistory", e);
+    
+    if (hasReal) {
+      // User has already manifested. Load only their real history.
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          setEchoes(Array.isArray(parsed) ? parsed : []);
+        } catch (e) {
+          setEchoes([]);
+        }
+      }
+    } else {
+      // User is a fresh Seeker. Show dummy data for inspiration & AdSense.
+      // We check if saved exists just in case they refreshed before their first echo.
+      if (saved) {
+        try {
+          setEchoes(JSON.parse(saved));
+        } catch (e) {
+          setEchoes(INITIAL_ECHOES);
+        }
+      } else {
+        setEchoes(INITIAL_ECHOES);
+        localStorage.setItem('echoHistory', JSON.stringify(INITIAL_ECHOES));
       }
     }
   }, []);
 
   const handleEchoCreated = (newEcho: Echo) => {
-    const updated = [newEcho, ...echoes];
+    const hasReal = localStorage.getItem('hasRealEcho') === 'true';
+    let updated: Echo[];
+    
+    if (!hasReal) {
+      // The First Manifestation: Replace the dummy constellation with the user's first real light.
+      updated = [newEcho];
+      localStorage.setItem('hasRealEcho', 'true');
+    } else {
+      // Subsequent Manifestations: Prepend to their existing history.
+      updated = [newEcho, ...echoes];
+    }
+    
     setEchoes(updated);
     localStorage.setItem('echoHistory', JSON.stringify(updated.slice(0, 100)));
+    
+    // UI Feedback: Ensure archive is visible and scroll to the manifestation
     setIsArchiveOpen(true);
     setActivePage('home');
     setTimeout(() => {
@@ -158,7 +193,6 @@ const App: React.FC = () => {
               </motion.div>
             </div>
             
-            {/* Scroll Indicator - Hidden on very small screens to save space */}
             <motion.div 
               animate={{ y: [0, 15, 0], opacity: [0.1, 0.4, 0.1] }}
               transition={{ duration: 5, repeat: Infinity }}
@@ -168,12 +202,9 @@ const App: React.FC = () => {
             </motion.div>
           </section>
 
-          <DemoAdBox 
-            type="display" 
-            title="Display Ad Placeholder" 
-            description="Large responsive placement optimized for standard leaderboards."
-            className="pb-16"
-          />
+          <AdWrapper label="Orbital Signal" className="px-4">
+            <AdComponent type="display" />
+          </AdWrapper>
 
           <motion.div
             initial={{ opacity: 0, y: 60 }}
@@ -183,13 +214,6 @@ const App: React.FC = () => {
           >
             <AboutSection />
           </motion.div>
-
-          <DemoAdBox 
-            type="in-article" 
-            title="In-Article Ad Placeholder" 
-            description="Native placement designed to blend with long-form text."
-            className="py-16"
-          />
 
           <motion.section 
             className="py-16 sm:py-24 relative"
@@ -261,12 +285,9 @@ const App: React.FC = () => {
             </AnimatePresence>
           </section>
 
-          <DemoAdBox 
-            type="multiplex" 
-            title="Multiplex Ad Placeholder" 
-            description="Grid-based recommendation unit for deep exploration."
-            className="pb-32"
-          />
+          <AdWrapper label="Deep Discovery" className="px-4 mb-24">
+            <AdComponent type="multiplex" />
+          </AdWrapper>
         </>
       );
     }

@@ -2,6 +2,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Heart, Zap, Globe, MessageCircle, Star } from 'lucide-react';
+import AdComponent from './AdComponent';
+import AdWrapper from './AdWrapper';
 
 const AboutSection: React.FC = () => {
   const steps = [
@@ -82,10 +84,15 @@ const AboutSection: React.FC = () => {
           ))}
         </div>
 
+        {/* Real In-Article Ad Placement */}
+        <AdWrapper label="Inner Reflection" className="mt-16 sm:mt-24">
+          <AdComponent type="in-article" />
+        </AdWrapper>
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          className="mt-16 sm:mt-20 text-center"
+          className="mt-16 sm:mt-24 text-center"
         >
           <p className="text-lg sm:text-2xl font-serif italic text-white/70 max-w-3xl mx-auto leading-relaxed px-4">
             "Dive in – share your thought and feel the enchantment of a shared universe!"
