@@ -21,9 +21,16 @@ const AD_CONFIG = {
 const AdComponent: React.FC<AdComponentProps> = ({ type, className = "" }) => {
   useEffect(() => {
     try {
-      // @ts-ignore
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (e) {
+      const ads = ((window as any).adsbygoogle = (window as any).adsbygoogle || []);
+      // Check if we are potentially over-pushing (simple heuristic)
+      // Note: AdSense doesn't provide a clean API to check individual slot status before push
+      // So we rely on catching the specific "TagError"
+      ads.push({});
+    } catch (e: any) {
+      // Ignore the specific error regarding already filled slots (common in React Strict Mode)
+      if (e.message && e.message.includes("All 'ins' elements in the DOM with class=adsbygoogle already have ads")) {
+        return; 
+      }
       console.warn("AdSense push failed:", e);
     }
   }, [type]);

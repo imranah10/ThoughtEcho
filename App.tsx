@@ -31,32 +31,44 @@ const App: React.FC = () => {
 
   // Unified load logic for Seeker status
   useEffect(() => {
+    const APP_VERSION = 'v1.1'; // Increment to force-reset user data
+    const currentVersion = localStorage.getItem('appVersion');
+    
+    // Force migration if version doesn't match
+    if (currentVersion !== APP_VERSION) {
+      console.log("Migrating to version", APP_VERSION);
+      localStorage.setItem('appVersion', APP_VERSION);
+      localStorage.removeItem('echoHistory');
+      localStorage.setItem('hasRealEcho', 'false');
+      
+      setEchoes(INITIAL_ECHOES);
+      localStorage.setItem('echoHistory', JSON.stringify(INITIAL_ECHOES));
+      return; 
+    }
+
     const hasReal = localStorage.getItem('hasRealEcho') === 'true';
     const saved = localStorage.getItem('echoHistory');
     
     if (hasReal) {
-      // User has already manifested. Load only their real history.
+      // User has manifested. Load their history.
       if (saved) {
         try {
-          const parsed = JSON.parse(saved);
-          setEchoes(Array.isArray(parsed) ? parsed : []);
-        } catch (e) {
-          setEchoes([]);
-        }
-      }
-    } else {
-      // User is a fresh Seeker. Show dummy data for inspiration & AdSense.
-      // We check if saved exists just in case they refreshed before their first echo.
-      if (saved) {
-        try {
-          setEchoes(JSON.parse(saved));
+          const parsed: Echo[] = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setEchoes(parsed);
+          } else {
+            setEchoes(INITIAL_ECHOES); // Fallback
+          }
         } catch (e) {
           setEchoes(INITIAL_ECHOES);
         }
       } else {
-        setEchoes(INITIAL_ECHOES);
-        localStorage.setItem('echoHistory', JSON.stringify(INITIAL_ECHOES));
+         setEchoes(INITIAL_ECHOES);
       }
+    } else {
+      // User is a fresh Seeker. Ensure they see the full 10 unique dummy echoes.
+      setEchoes(INITIAL_ECHOES);
+      localStorage.setItem('echoHistory', JSON.stringify(INITIAL_ECHOES));
     }
   }, []);
 

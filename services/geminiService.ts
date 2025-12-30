@@ -9,13 +9,19 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const generateEchoAI = async (thought: string, attempt = 1): Promise<EchoResponse | null> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    
+    const ai = new GoogleGenAI({ apiKey: ((import.meta as any).env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || process.env.API_KEY) as string });
+
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
-      contents: `User thought: "${thought}"`,
+      model: "gemini-1.5-flash-001",
+      contents: `User thought: "${thought}". 
+      
+      Generate a poetic reflection based specifically on this thought.
+      1. Title: A creative title for this thought.
+      2. Echo: An 80-120 word poetic reflection expanding on the user's specific input.
+      3. Resonance: An 80-120 word global connection story related to this specific thought.
+      
+      Return strictly in JSON format.`,
       config: {
-        systemInstruction: "You are Thought Echo AI. Create a short title, a poetic reflection (80-120 words), and a global connection story (80-120 words). Return strictly in JSON format.",
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,

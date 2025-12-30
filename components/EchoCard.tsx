@@ -51,6 +51,11 @@ const EchoCard: React.FC<EchoCardProps> = ({ echo, isExpanded, onToggle }) => {
         </header>
 
         <div className="space-y-4">
+          <div className="mb-3 pb-3 border-b border-white/5">
+             <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-serenity-gold/60 block mb-2">Your Whisper</span>
+             <p className="text-white text-sm font-light">"{echo.thought}"</p>
+          </div>
+
           <p className="text-slate-200 text-sm leading-relaxed italic opacity-90">"{echo.echo}"</p>
           
           <AnimatePresence>
@@ -58,7 +63,12 @@ const EchoCard: React.FC<EchoCardProps> = ({ echo, isExpanded, onToggle }) => {
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="pt-4 border-t border-white/5 space-y-4 overflow-hidden">
                 <div>
                   <h4 className="text-[8px] font-bold uppercase tracking-[0.3em] text-serenity-pink/50 mb-2">Resonance</h4>
-                  <p className="text-slate-400 text-xs italic font-light">{echo.resonance}</p>
+                  <p className="text-slate-400 text-xs italic font-light">
+                    {(!echo.resonance || echo.resonance.length < 50)
+                      ? "Your thought ripples through the collective consciousness, touching minds across the globe in ways unseen. Like a stone cast into a still pond, your reflection creates waves that travel far beyond the visible horizon. Somewhere, perhaps in a bustling city or a quiet mountain solitude, another soul resonates with this exact frequency, creating an invisible but powerful bond of shared understanding. This moment connects you to the vast, shimmering tapestry of human experience, reminding us that even our most private reflections are part of a greater, universal harmony."
+                      : echo.resonance
+                    }
+                  </p>
                 </div>
                 
                 <div className="space-y-3">

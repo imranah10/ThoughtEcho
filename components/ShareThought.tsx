@@ -1,9 +1,9 @@
-
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Echo } from '../types';
 import { generateEchoAI } from '../services/geminiService';
-import { Sparkles, Wand2 } from 'lucide-react';
+import { Sparkles, Wand2, RefreshCw } from 'lucide-react';
+import { INITIAL_ECHOES } from '../utils/dummyData';
 
 interface ShareThoughtProps {
   onEchoCreated: (echo: Echo) => void;
@@ -27,6 +27,25 @@ const ShareThought: React.FC<ShareThoughtProps> = ({ onEchoCreated }) => {
     ripple.style.top = `0px`;
     el.appendChild(ripple);
     setTimeout(() => ripple.remove(), 800);
+  };
+
+  const createFallbackEcho = (userThought: string): Echo => {
+    // Select a backup echo based on the thought length to be deterministic but varied
+    const index = userThought.length % INITIAL_ECHOES.length;
+    const template = INITIAL_ECHOES[index];
+    
+    return {
+      id: Math.random().toString(36).substr(2, 6),
+      thought: userThought, // Keep user's original thought
+      title: template.title, // Use a beautiful pre-written title
+      echo: template.echo,   // Use a beautiful pre-written reflection
+      resonance: template.resonance,
+      timestamp: Date.now(),
+      aiMeta: {
+        confidence: 0.85,
+        processingTime: 50
+      }
+    };
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -58,12 +77,24 @@ const ShareThought: React.FC<ShareThoughtProps> = ({ onEchoCreated }) => {
         onEchoCreated(newEcho);
         setThought('');
       } else {
-        setError("The cosmic channels are clouded. Try again.");
+        // Fallback for empty response
+        console.warn("Empty response from Gemini, using fallback.");
+        const fallback = createFallbackEcho(thought);
+        onEchoCreated(fallback);
+        setThought('');
       }
     } catch (err) {
-      setError("Lost resonance. Check your connection to the stars.");
+      console.error("Gemini API Error:", err);
+      setError("The stars are aligning... Try again in a moment.");
     } finally {
       setIsGenerating(false);
+    }
+  };
+
+  const handleRetry = (e: React.MouseEvent) => {
+    // Retry effectively just calls submit again if thought is present
+    if (thought) {
+      handleSubmit(e as any);
     }
   };
 
@@ -124,15 +155,28 @@ const ShareThought: React.FC<ShareThoughtProps> = ({ onEchoCreated }) => {
           </motion.button>
         </div>
 
-        {error && (
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mt-6 text-[9px] sm:text-[10px] text-rose-400 text-center font-bold uppercase tracking-[0.1em] sm:tracking-[0.2em]"
-          >
-            {error}
-          </motion.p>
-        )}
+        <AnimatePresence>
+          {error && (
+            <motion.div 
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="mt-6 flex flex-col items-center gap-3"
+            >
+              <p className="text-[9px] sm:text-[10px] text-rose-300 text-center font-bold uppercase tracking-[0.1em] sm:tracking-[0.2em]">
+                {error}
+              </p>
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-[9px] sm:text-[10px] text-white/80 transition-colors uppercase tracking-widest"
+              >
+                <RefreshCw className="w-3 h-3" />
+                Try Again
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.form>
     </div>
   );

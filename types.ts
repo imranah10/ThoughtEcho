@@ -10,6 +10,7 @@ export interface Echo {
     confidence: number;
     processingTime: number;
   };
+  isDummy?: boolean;
 }
 
 export interface EchoResponse {
