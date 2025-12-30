@@ -29,64 +29,33 @@ const App: React.FC = () => {
 
   const nebulaY = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
-  // Unified load logic for Seeker status
+  // Unified load logic: Always start fresh as 'Seeker' (User request)
   useEffect(() => {
-    const APP_VERSION = 'v1.1'; // Increment to force-reset user data
-    const currentVersion = localStorage.getItem('appVersion');
+    // Clear any previous history to ensure "Fresh Start" behavior on every reload
+    localStorage.removeItem('echoHistory');
+    localStorage.removeItem('hasRealEcho');
+    localStorage.removeItem('appVersion'); // optional cleanup
     
-    // Force migration if version doesn't match
-    if (currentVersion !== APP_VERSION) {
-      console.log("Migrating to version", APP_VERSION);
-      localStorage.setItem('appVersion', APP_VERSION);
-      localStorage.removeItem('echoHistory');
-      localStorage.setItem('hasRealEcho', 'false');
-      
-      setEchoes(INITIAL_ECHOES);
-      localStorage.setItem('echoHistory', JSON.stringify(INITIAL_ECHOES));
-      return; 
-    }
-
-    const hasReal = localStorage.getItem('hasRealEcho') === 'true';
-    const saved = localStorage.getItem('echoHistory');
-    
-    if (hasReal) {
-      // User has manifested. Load their history.
-      if (saved) {
-        try {
-          const parsed: Echo[] = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setEchoes(parsed);
-          } else {
-            setEchoes(INITIAL_ECHOES); // Fallback
-          }
-        } catch (e) {
-          setEchoes(INITIAL_ECHOES);
-        }
-      } else {
-         setEchoes(INITIAL_ECHOES);
-      }
-    } else {
-      // User is a fresh Seeker. Ensure they see the full 10 unique dummy echoes.
-      setEchoes(INITIAL_ECHOES);
-      localStorage.setItem('echoHistory', JSON.stringify(INITIAL_ECHOES));
-    }
+    // Always load the 10 unique dummy echoes
+    setEchoes(INITIAL_ECHOES);
   }, []);
 
   const handleEchoCreated = (newEcho: Echo) => {
-    const hasReal = localStorage.getItem('hasRealEcho') === 'true';
+    // Check if we are currently displaying dummies
+    const hasDummies = echoes.some(e => e.isDummy);
+    
     let updated: Echo[];
     
-    if (!hasReal) {
-      // The First Manifestation: Replace the dummy constellation with the user's first real light.
+    if (hasDummies) {
+      // The First Manifestation of this session: Clear the dummies, show only the new light.
       updated = [newEcho];
-      localStorage.setItem('hasRealEcho', 'true');
     } else {
-      // Subsequent Manifestations: Prepend to their existing history.
+      // Subsequent Manifestations: Prepend to the existing session history.
       updated = [newEcho, ...echoes];
     }
     
     setEchoes(updated);
-    localStorage.setItem('echoHistory', JSON.stringify(updated.slice(0, 100)));
+    // Note: We don't need to persist to localStorage anymore since user wants fresh start on reload
     
     // UI Feedback: Ensure archive is visible and scroll to the manifestation
     setIsArchiveOpen(true);

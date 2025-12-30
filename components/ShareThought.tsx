@@ -30,8 +30,10 @@ const ShareThought: React.FC<ShareThoughtProps> = ({ onEchoCreated }) => {
   };
 
   const createFallbackEcho = (userThought: string): Echo => {
-    // Select a backup echo based on the thought length to be deterministic but varied
-    const index = userThought.length % INITIAL_ECHOES.length;
+    // Robust selection: Sum content char codes to avoid length collisions
+    // e.g. "who made GOD" vs "who is your boss" might have same length but different content
+    const hash = userThought.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const index = hash % INITIAL_ECHOES.length;
     const template = INITIAL_ECHOES[index];
     
     return {
